@@ -99,7 +99,7 @@ function AuthModal({ mode, setMode, onClose, onAuth }) {
           </button>
         </form>
         <div className="switch">
-          {isReg ? "Already have an account?" : "New to Lingua?"}{" "}
+          {isReg ? "Already have an account?" : "New to Lexova?"}{" "}
           <button onClick={() => setMode(isReg ? "login" : "register")}>
             {isReg ? "Log in" : "Create account"}
           </button>
@@ -123,8 +123,8 @@ export default function Landing({ onAuth, dark, setDark }) {
     <>
       <nav className="lnav">
         <div className="brand">
-          <div className="logo"><Languages size={22} /></div>
-          <div><h1>Lingua</h1><small>Language Intelligence</small></div>
+          <div className="logo"><img src="/favicon.svg" width="42" height="42" alt="Lexova" /></div>
+          <div><h1>Lexova</h1><small>Language Intelligence</small></div>
         </div>
         <div className="actions">
           <button className="icon-btn" onClick={() => setDark(!dark)} aria-label="Toggle theme">
@@ -141,13 +141,22 @@ export default function Landing({ onAuth, dark, setDark }) {
         </span>
         <h1>The language detector that <em>keeps learning</em>.</h1>
         <p>
-          Detect, translate and explore languages. When Lingua meets a language it has never
+          Detect, translate and explore languages. When Lexova meets a language it has never
           seen, you teach it once and it remembers.
         </p>
         <div className="cta">
           <button className="btn btn-primary btn-lg" onClick={() => setModal("register")}>
             <Sparkles size={18} /> Start for free
           </button>
+          <button className="btn btn-ghost btn-lg" onClick={async () => {
+            const body = { name: "Demo User", email: "demo@lexova.app", password: "demo12345" };
+            try {
+              let d;
+              try { d = await api("/auth/login", { method: "POST", body }); }
+              catch { d = await api("/auth/register", { method: "POST", body }); }
+              onAuth(d.user, d.token);
+            } catch (e) { alert(e.message); }
+          }}>Try demo</button>
           <button className="btn btn-ghost btn-lg" onClick={() => setModal("login")}>Log in</button>
         </div>
       </header>
@@ -173,7 +182,7 @@ export default function Landing({ onAuth, dark, setDark }) {
           {[
             ["Read characters", "Text is split into overlapping character groups (n-grams of size 1 to 4)."],
             ["Score languages", "A Naive Bayes model scores every language it knows and picks the best match."],
-            ["Learn more", "If nothing fits, Lingua says Unknown and you can teach it the new language."],
+            ["Learn more", "If nothing fits, Lexova says Unknown and you can teach it the new language."],
           ].map(([t, p], i) => (
             <div className="card feat" key={t}>
               <div className="num">{i + 1}</div>
@@ -184,7 +193,7 @@ export default function Landing({ onAuth, dark, setDark }) {
         </div>
       </section>
 
-      <footer className="foot" style={{ marginBottom: 30 }}>Lingua · NLP project by Muhammad Furqan Ahmed · Naive Bayes on character n-grams</footer>
+      <footer className="foot" style={{ marginBottom: 30 }}>Lexova · NLP project by Muhammad Furqan Ahmed · Naive Bayes on character n-grams</footer>
 
       {modal && (
         <AuthModal mode={modal} setMode={setModal} onClose={() => setModal(null)} onAuth={onAuth} />

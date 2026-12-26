@@ -6,6 +6,16 @@ import {
 } from "lucide-react";
 import { api } from "./api";
 import { LANGS, SAMPLES } from "./data";
+import { Performance } from "./Performance";
+import { Gauge as PerfIcon } from "lucide-react";
+import { Pricing } from "./Pricing";
+import { Wallet as PriceIcon } from "lucide-react";
+import { WordQuest } from "./Game";
+import { Gamepad2 as GameIcon } from "lucide-react";
+import { LiveDetect, TextInsights, CompareTexts } from "./Advanced";
+import { Zap as LiveIcon, BarChart3 as InsightIcon, GitCompare as CompareIcon } from "lucide-react";
+import { Analyzer, VoiceStudio } from "./Pro";
+import { FileText, Volume2 } from "lucide-react";
 
 const NAV = [
   { id: "detect", label: "Detect", icon: Sparkles },
@@ -14,6 +24,14 @@ const NAV = [
   { id: "explore", label: "Explore", icon: Globe },
   { id: "history", label: "History", icon: HistoryIcon },
   { id: "analytics", label: "Analytics", icon: BarChart3 },
+  { id: "analyzer", label: "Analyzer", icon: FileText },
+  { id: "live", label: "Live detect", icon: LiveIcon },
+  { id: "voice", label: "Voice studio", icon: Volume2 },
+  { id: "compare", label: "Compare", icon: CompareIcon },
+  { id: "insights", label: "Text insights", icon: InsightIcon },
+  { id: "game", label: "Word Quest", icon: GameIcon },
+  { id: "pricing", label: "Pricing", icon: PriceIcon },
+  { id: "performance", label: "Model performance", icon: PerfIcon },
   { id: "about", label: "About model", icon: Info },
 ];
 
@@ -43,7 +61,7 @@ function Detect({ token, goTeach }) {
   return (
     <>
       <h2 className="ptitle">Detect language</h2>
-      <p className="psub">Paste any text and Lingua tells you which language it is.</p>
+      <p className="psub">Paste any text and Lexova tells you which language it is.</p>
       <div className="card">
         <textarea value={text} onChange={(e) => setText(e.target.value)}
           onKeyDown={(e) => { if (e.ctrlKey && e.key === "Enter") run(); }}
@@ -214,7 +232,7 @@ function Teach({ token, prefill }) {
   return (
     <>
       <h2 className="ptitle">Teach the model</h2>
-      <p className="psub">Add a language Lingua does not know. A handful of sentences is enough.</p>
+      <p className="psub">Add a language Lexova does not know. A handful of sentences is enough.</p>
       <div className="card teach">
         {prefill && prefill.trim() && (
           <div className="alert good" style={{ marginTop: 0, marginBottom: 16 }}>
@@ -364,7 +382,7 @@ function About() {
   return (
     <>
       <h2 className="ptitle">About the model</h2>
-      <p className="psub">How Lingua decides.</p>
+      <p className="psub">How Lexova decides.</p>
       <div className="card" style={{ display: "flex", alignItems: "center", gap: 18, marginBottom: 18, flexWrap: "wrap" }}>
         <div className="logo" style={{ width: 62, height: 62, borderRadius: 16, fontSize: 22, fontWeight: 600 }}>MF</div>
         <div>
@@ -389,8 +407,8 @@ export default function Dashboard({ user, token, onLogout, dark, setDark }) {
     <div className="shell">
       <aside className="side">
         <div className="brand">
-          <div className="logo"><Languages size={22} /></div>
-          <div><h1>Lingua</h1><small>Language Intelligence</small></div>
+          <div className="logo"><img src="/favicon.svg" width="42" height="42" alt="Lexova" /></div>
+          <div><h1>Lexova</h1><small>Language Intelligence</small></div>
         </div>
         {NAV.map((n) => (
           <button key={n.id} className={"nav-item" + (tab === n.id ? " on" : "")} onClick={() => setTab(n.id)}>
@@ -412,6 +430,14 @@ export default function Dashboard({ user, token, onLogout, dark, setDark }) {
         {tab === "history" && <History token={token} />}
         {tab === "analytics" && <Analytics token={token} />}
         {tab === "about" && <About />}
+        {tab === "performance" && <Performance />}
+        {tab === "pricing" && <Pricing />}
+        {tab === "game" && <WordQuest />}
+        {tab === "live" && <LiveDetect />}
+        {tab === "insights" && <TextInsights />}
+        {tab === "compare" && <CompareTexts />}
+        {tab === "analyzer" && <Analyzer />}
+        {tab === "voice" && <VoiceStudio />}
       </main>
     </div>
   );
