@@ -1,13 +1,38 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Lexova - Language Detector</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <style>
+      .lx-social{margin:48px auto 24px;max-width:720px;padding:28px 18px;text-align:center;border-radius:24px;border:2px solid transparent;color:#fff;font-family:system-ui,sans-serif;
+        background:linear-gradient(#14162b,#14162b) padding-box,linear-gradient(120deg,#7c5cff,#22d3ee,#ff5ca8,#7c5cff) border-box;background-size:300% 300%;animation:lx-glow 8s linear infinite}
+      .lx-social h3{margin:0 0 4px;font-size:1.4rem}
+      .lx-social p{margin:0 0 20px;color:#b9bdd6}
+      .lx-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+      .lx-btn{display:flex;align-items:center;gap:10px;padding:12px 22px;border-radius:999px;text-decoration:none;color:#fff;background:rgba(255,255,255,.08);transition:transform .25s,box-shadow .25s,background .25s}
+      .lx-btn i{font-size:1.4rem}
+      .lx-btn:hover,.lx-btn:focus-visible{transform:translateY(-6px) scale(1.04);background:var(--c);box-shadow:0 10px 28px var(--s)}
+      .lx-fb{--c:#1877f2;--s:rgba(24,119,242,.55)}
+      .lx-ig{--c:linear-gradient(45deg,#f58529,#dd2a7b,#8134af);--s:rgba(221,42,123,.55)}
+      .lx-yt{--c:#e60000;--s:rgba(230,0,0,.55)}
+      @keyframes lx-glow{to{background-position:300% 0}}
+    </style>
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
+
+    <section class="lx-social" aria-label="Lexova social media">
+      <h3>Follow Lexova</h3>
+      <p>Updates, demos and new features</p>
+      <div class="lx-row">
+        <a class="lx-btn lx-fb" href="https://www.facebook.com/profile.php?id=61598103242730" target="_blank" rel="noopener"><i class="fa-brands fa-facebook"></i>Facebook</a>
+        <a class="lx-btn lx-ig" href="https://www.instagram.com/lexova2026" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i>Instagram</a>
+        <a class="lx-btn lx-yt" href="https://www.youtube.com/@Lexova-2026" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i>YouTube</a>
+      </div>
+    </section>
   </body>
 </html>
